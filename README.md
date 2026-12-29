@@ -24,12 +24,5 @@ Join the official AESIR community: https://discord.gg/aeslr
 - CSS3
 - JavaScript
 
-## 🌐 Deploy with GitHub Pages
-1. Upload `index.html`, `style.css`, `script.js` and `README.md` to the repository root.
-2. Open repository **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch `main` and folder `/ (root)`.
-5. Save and wait for GitHub Pages to publish the site.
-
 ---
 **AESIR — FEAR NONE. STAND UNITED.**
