@@ -49,3 +49,133 @@ footer .copyright{margin-top:25px}
  .values,.owner-grid,.recruit-grid{grid-template-columns:1fr}.hero-bottom{right:7%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* AESIR CINEMATIC ANIMATIONS */
+
+.hero {
+    isolation: isolate;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 30% 50%,
+        rgba(193,18,50,0.16), transparent 35%),
+        radial-gradient(circle at 70% 40%,
+        rgba(120,0,30,0.15), transparent 40%);
+    animation: atmosphere 12s ease-in-out infinite alternate;
+}
+
+@keyframes atmosphere {
+    from { transform: translate(-3%, -2%) scale(1); }
+    to { transform: translate(3%, 2%) scale(1.15); }
+}
+
+/* HERO TITLE */
+
+.hero h1 {
+    animation: titleReveal 1.2s ease both;
+}
+
+.hero-description {
+    animation: titleReveal 1.5s ease both;
+}
+
+.hero-buttons {
+    animation: titleReveal 1.8s ease both;
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* RED TITLE GLOW */
+
+.hero h1 span {
+    text-shadow: 0 0 25px rgba(193,18,50,0.4);
+    animation: redGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes redGlow {
+    from { text-shadow: 0 0 8px rgba(193,18,50,0.2); }
+    to { text-shadow: 0 0 35px rgba(193,18,50,0.7); }
+}
+
+/* CARD ANIMATIONS */
+
+.value-card,
+.owner-card,
+.recruit-card {
+    transition: transform .4s ease,
+                border-color .4s ease,
+                box-shadow .4s ease;
+}
+
+.value-card:hover,
+.owner-card:hover,
+.recruit-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: #c11232;
+    box-shadow: 0 12px 35px rgba(193,18,50,.15);
+}
+
+/* BUTTON GLOW */
+
+.primary-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.primary-btn:hover {
+    box-shadow: 0 0 25px rgba(193,18,50,.5);
+}
+
+/* SECTION REVEAL */
+
+.reveal {
+    transition:
+        opacity .9s ease,
+        transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+/* NAVIGATION */
+
+.nav-links a {
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: #c11232;
+    transition: width .3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
